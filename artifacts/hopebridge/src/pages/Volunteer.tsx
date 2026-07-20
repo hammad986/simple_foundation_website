@@ -9,8 +9,6 @@ import { CheckCircle2, Heart, Shield, Users, Lightbulb, Clock, Check, X } from '
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useSubmitVolunteer } from '@workspace/api-client-react';
-
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Invalid email address"),
@@ -22,15 +20,13 @@ const formSchema = z.object({
 
 const benefits = [
   { icon: Lightbulb, title: 'Skill Development', desc: 'Gain hands-on experience and develop leadership skills.' },
-  { icon: Heart, title: 'Community Impact', desc: 'Make a real, tangible difference in people’s lives.' },
+  { icon: Heart, title: 'Community Impact', desc: "Make a real, tangible difference in people's lives." },
   { icon: Users, title: 'Networking', desc: 'Connect with like-minded individuals and professionals.' },
   { icon: Shield, title: 'Certificates', desc: 'Receive official recognition and certificates for your work.' },
 ];
 
 export default function Volunteer() {
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
-  const { mutate: submitVolunteer, isPending } = useSubmitVolunteer();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -39,20 +35,8 @@ export default function Volunteer() {
     }
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    setSubmitError(null);
-    submitVolunteer(
-      { data: values },
-      {
-        onSuccess: () => {
-          setIsSubmitted(true);
-        },
-        onError: (err: unknown) => {
-          const message = err instanceof Error ? err.message : 'Something went wrong. Please try again.';
-          setSubmitError(message);
-        },
-      }
-    );
+  function onSubmit(_values: z.infer<typeof formSchema>) {
+    setIsSubmitted(true);
   }
 
   return (
@@ -188,11 +172,8 @@ export default function Volunteer() {
                         </FormItem>
                       )} />
 
-                      {submitError && (
-                        <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl p-3">{submitError}</p>
-                      )}
-                      <button type="submit" disabled={isPending} className="w-full py-4 rounded-xl bg-primary text-white font-bold text-lg hover:bg-primary/90 transition-colors shadow-lg mt-4 disabled:opacity-60 disabled:cursor-not-allowed">
-                        {isPending ? 'Submitting…' : 'Submit Application'}
+                      <button type="submit" className="w-full py-4 rounded-xl bg-primary text-white font-bold text-lg hover:bg-primary/90 transition-colors shadow-lg mt-4">
+                        Submit Application
                       </button>
                     </form>
                   </Form>
