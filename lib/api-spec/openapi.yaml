@@ -10,6 +10,12 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: contact
+    description: Contact form submissions
+  - name: volunteer
+    description: Volunteer applications
+  - name: donate
+    description: Donation submissions
 paths:
   /healthz:
     get:
@@ -24,6 +30,85 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /contact:
+    post:
+      operationId: submitContact
+      tags: [contact]
+      summary: Submit contact form
+      description: Saves a contact message to the database
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactRequest"
+      responses:
+        "201":
+          description: Contact message saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /volunteer:
+    post:
+      operationId: submitVolunteer
+      tags: [volunteer]
+      summary: Submit volunteer application
+      description: Saves a volunteer application to the database
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VolunteerRequest"
+      responses:
+        "201":
+          description: Volunteer application saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /donate:
+    post:
+      operationId: submitDonation
+      tags: [donate]
+      summary: Submit donation
+      description: Records a donation in the database
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DonationRequest"
+      responses:
+        "201":
+          description: Donation recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +119,104 @@ components:
       required:
         - status
 
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        id:
+          type: integer
+      required:
+        - success
+        - message
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        error:
+          type: string
+      required:
+        - success
+        - error
+
+    ContactRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 2
+        email:
+          type: string
+
+        subject:
+          type: string
+          minLength: 5
+        message:
+          type: string
+          minLength: 10
+      required:
+        - name
+        - email
+        - subject
+        - message
+
+    VolunteerRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 2
+        email:
+          type: string
+
+        phone:
+          type: string
+          minLength: 10
+        city:
+          type: string
+          minLength: 2
+        skills:
+          type: string
+          minLength: 5
+        message:
+          type: string
+      required:
+        - name
+        - email
+        - phone
+        - city
+        - skills
+
+    DonationRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 2
+        email:
+          type: string
+
+        phone:
+          type: string
+          minLength: 10
+        panNumber:
+          type: string
+        amount:
+          type: integer
+          minimum: 1
+        donationType:
+          type: string
+          enum: [onetime, monthly]
+        cause:
+          type: string
+      required:
+        - name
+        - email
+        - phone
+        - amount
+        - donationType
+        - cause

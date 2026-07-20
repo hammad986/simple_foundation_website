@@ -9,6 +9,7 @@ import { MapPin, Phone, Mail, Clock, Send, Check } from 'lucide-react';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { useSubmitContact } from '@workspace/api-client-react';
 
 const formSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -19,6 +20,8 @@ const formSchema = z.object({
 
 export default function Contact() {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const { mutate: submitContact, isPending } = useSubmitContact();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -26,10 +29,20 @@ export default function Contact() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    setIsSubmitted(true);
-    setTimeout(() => setIsSubmitted(false), 5000);
-    form.reset();
+    setSubmitError(null);
+    submitContact(
+      { data: values },
+      {
+        onSuccess: () => {
+          setIsSubmitted(true);
+          form.reset();
+        },
+        onError: (err: unknown) => {
+          const message = err instanceof Error ? err.message : 'Something went wrong. Please try again.';
+          setSubmitError(message);
+        },
+      }
+    );
   }
 
   return (
@@ -148,8 +161,11 @@ export default function Contact() {
                       </FormItem>
                     )} />
 
-                    <button type="submit" className="w-full py-5 rounded-2xl bg-primary text-white font-bold text-lg hover:bg-primary/90 transition-all shadow-lg flex items-center justify-center gap-2">
-                      Send Message <Send className="w-5 h-5" />
+                    {submitError && (
+                      <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl p-3">{submitError}</p>
+                    )}
+                    <button type="submit" disabled={isPending} className="w-full py-5 rounded-2xl bg-primary text-white font-bold text-lg hover:bg-primary/90 transition-all shadow-lg flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                      {isPending ? 'Sending…' : <><span>Send Message</span> <Send className="w-5 h-5" /></>}
                     </button>
                   </form>
                 </Form>

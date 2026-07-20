@@ -8,6 +8,7 @@ import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Heart, ShieldCheck, Check, DollarSign } from 'lucide-react';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { useSubmitDonation } from '@workspace/api-client-react';
 
 const presetAmounts = [500, 1000, 2500, 5000, 10000];
 
@@ -25,6 +26,8 @@ export default function Donate() {
   const [isCustom, setIsCustom] = useState(false);
   const [cause, setCause] = useState('General Fund');
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const { mutate: submitDonation, isPending } = useSubmitDonation();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -51,8 +54,26 @@ export default function Donate() {
   };
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values, { amount, type, cause });
-    setIsSubmitted(true);
+    setSubmitError(null);
+    submitDonation(
+      {
+        data: {
+          ...values,
+          amount,
+          donationType: type,
+          cause,
+        },
+      },
+      {
+        onSuccess: () => {
+          setIsSubmitted(true);
+        },
+        onError: (err: unknown) => {
+          const message = err instanceof Error ? err.message : 'Something went wrong. Please try again.';
+          setSubmitError(message);
+        },
+      }
+    );
   }
 
   return (
@@ -193,8 +214,11 @@ export default function Donate() {
                           </FormItem>
                         )} />
 
-                        <button type="submit" className="w-full mt-6 py-5 rounded-2xl bg-primary text-white font-black text-lg hover:bg-primary/90 transition-all shadow-xl hover:shadow-primary/30 flex items-center justify-center gap-2 group">
-                          Donate ₹{amount.toLocaleString()} <Heart className="w-5 h-5 group-hover:scale-125 transition-transform" />
+                        {submitError && (
+                          <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl p-3">{submitError}</p>
+                        )}
+                        <button type="submit" disabled={isPending} className="w-full mt-6 py-5 rounded-2xl bg-primary text-white font-black text-lg hover:bg-primary/90 transition-all shadow-xl hover:shadow-primary/30 flex items-center justify-center gap-2 group disabled:opacity-60 disabled:cursor-not-allowed">
+                          {isPending ? 'Processing…' : <><span>Donate ₹{amount.toLocaleString()}</span> <Heart className="w-5 h-5 group-hover:scale-125 transition-transform" /></>}
                         </button>
                       </form>
                     </Form>
