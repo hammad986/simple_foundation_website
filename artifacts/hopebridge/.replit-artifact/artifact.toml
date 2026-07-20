@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "HopeBridge Foundation"
+version = "1.0.0"
+id = "artifacts/hopebridge"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24109
+
+[services.development]
+run = "pnpm --filter @workspace/hopebridge run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/hopebridge", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/hopebridge/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24109"
+BASE_PATH = "/"

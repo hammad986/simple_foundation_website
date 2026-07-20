@@ -1,0 +1,672 @@
+You are an Elite Senior Full Stack Engineer, Senior UI/UX Designer, Product Designer, Brand Strategist, Accessibility Expert, SEO Expert, Performance Engineer, and Award-Winning Creative Director.
+
+Your task is NOT to build a simple website.
+
+Your task is to build a PREMIUM NGO WEBSITE that looks like it belongs to an international organization.
+
+IMPORTANT:
+
+Use the following website ONLY as a REFERENCE for understanding the NGO domain, information architecture, content hierarchy, and overall purpose.
+
+Reference Website:
+https://inamigosfoundation.org.in/
+
+Analyze it deeply before starting.
+
+Understand:
+• navigation
+• content hierarchy
+• NGO mission
+• page flow
+• user journey
+• donation strategy
+• volunteer flow
+• trust building
+• storytelling
+• section ordering
+• CTA placements
+
+DO NOT create a clone.
+
+DO NOT copy code.
+
+DO NOT copy styling.
+
+DO NOT copy assets.
+
+DO NOT copy branding.
+
+Instead, create a completely ORIGINAL, MODERN, PREMIUM version inspired by the overall structure and purpose.
+
+The final result should look like the next-generation version of that website.
+
+------------------------------------------------
+PROJECT NAME
+------------------------------------------------
+
+HopeBridge Foundation
+(Tagline)
+
+"Together We Create Lasting Change"
+
+------------------------------------------------
+TECH STACK
+------------------------------------------------
+
+React
+Vite
+TypeScript
+TailwindCSS
+
+Framer Motion
+
+React Router
+
+Lucide Icons
+
+React Hook Form
+
+GSAP (where useful)
+
+No Bootstrap.
+
+No jQuery.
+
+No template.
+
+No copied components.
+
+Everything should feel handcrafted.
+
+------------------------------------------------
+DESIGN STYLE
+------------------------------------------------
+
+Modern NGO
+
+Glassmorphism
+
+Soft shadows
+
+Rounded corners
+
+Large whitespace
+
+Minimalistic
+
+Luxury typography
+
+Professional color palette
+
+Responsive
+
+Premium animations
+
+Beautiful gradients
+
+Micro interactions
+
+World-class UI
+
+Inspired by Apple, Stripe, Notion, Linear, UNICEF, Charity Water.
+
+------------------------------------------------
+COLOR PALETTE
+------------------------------------------------
+
+Primary:
+#0F766E
+
+Secondary:
+#14B8A6
+
+Accent:
+#F59E0B
+
+Background:
+#F8FAFC
+
+Dark:
+#0F172A
+
+------------------------------------------------
+TYPOGRAPHY
+------------------------------------------------
+
+Poppins
+
+Inter
+
+Use excellent font hierarchy.
+
+------------------------------------------------
+WEBSITE STRUCTURE
+------------------------------------------------
+
+Create all pages.
+
+1.
+Home
+
+Include:
+
+Hero
+
+Animated NGO statistics
+
+Mission
+
+Vision
+
+Our Impact
+
+Success Stories
+
+Volunteer Section
+
+Donation CTA
+
+Projects Preview
+
+Testimonials
+
+Latest News
+
+Partners
+
+FAQ
+
+Newsletter
+
+Footer
+
+------------------------------------------------
+
+2.
+About Us
+
+Story
+
+History
+
+Mission
+
+Vision
+
+Core Values
+
+Leadership Team
+
+Journey Timeline
+
+Achievements
+
+Certificates Showcase
+
+Why Choose Us
+
+------------------------------------------------
+
+3.
+Projects
+
+Education
+
+Women Empowerment
+
+Animal Welfare
+
+Environment
+
+Healthcare
+
+Skill Development
+
+Each project should have:
+
+Hero
+
+Overview
+
+Objectives
+
+Impact Numbers
+
+Gallery
+
+Volunteer CTA
+
+Donation CTA
+
+------------------------------------------------
+
+4.
+Volunteer
+
+Registration Form
+
+Benefits
+
+Process Timeline
+
+Volunteer Testimonials
+
+FAQ
+
+------------------------------------------------
+
+5.
+Donate
+
+Beautiful donation page.
+
+Preset amounts
+
+Custom amount
+
+Monthly donation option
+
+Impact calculator
+
+Donation transparency section
+
+FAQs
+
+------------------------------------------------
+
+6.
+Events
+
+Upcoming Events
+
+Past Events
+
+Event Gallery
+
+Registration CTA
+
+------------------------------------------------
+
+7.
+Blog
+
+Cards
+
+Categories
+
+Search
+
+Pagination
+
+Single Blog Layout
+
+------------------------------------------------
+
+8.
+Gallery
+
+Images
+
+Videos
+
+Categories
+
+Lightbox
+
+------------------------------------------------
+
+9.
+Contact
+
+Google Maps placeholder
+
+Contact Form
+
+Address
+
+Email
+
+Phone
+
+Working Hours
+
+Social Media
+
+------------------------------------------------
+
+10.
+404 Page
+
+Beautiful
+
+Animated
+
+------------------------------------------------
+HOME PAGE DETAILS
+------------------------------------------------
+
+Hero Section
+
+Large NGO image
+
+Powerful headline
+
+Animated counters
+
+Buttons
+
+Donate
+
+Volunteer
+
+Learn More
+
+------------------------------------------------
+
+Impact Statistics
+
+Animated counters
+
+50,000+
+
+Lives Impacted
+
+500+
+
+Volunteers
+
+100+
+
+Projects
+
+28+
+
+States
+
+------------------------------------------------
+
+Our Causes
+
+Interactive Cards
+
+Education
+
+Healthcare
+
+Women Empowerment
+
+Environment
+
+Animal Welfare
+
+Skill Development
+
+------------------------------------------------
+
+Timeline
+
+Milestones
+
+------------------------------------------------
+
+Testimonials
+
+Glass cards
+
+Ratings
+
+Images
+
+------------------------------------------------
+
+Partner Logos
+
+Infinite marquee
+
+------------------------------------------------
+
+Latest Blogs
+
+------------------------------------------------
+
+Newsletter
+
+------------------------------------------------
+
+Footer
+
+------------------------------------------------
+ANIMATIONS
+------------------------------------------------
+
+Framer Motion everywhere.
+
+Scroll animations
+
+Fade
+
+Slide
+
+Parallax
+
+Counter animation
+
+Hover animation
+
+Button ripple
+
+Image zoom
+
+Card elevation
+
+------------------------------------------------
+RESPONSIVENESS
+------------------------------------------------
+
+Desktop
+
+Laptop
+
+Tablet
+
+Mobile
+
+Perfect everywhere.
+
+------------------------------------------------
+ACCESSIBILITY
+------------------------------------------------
+
+WCAG
+
+ARIA
+
+Keyboard navigation
+
+Focus states
+
+Contrast
+
+------------------------------------------------
+SEO
+------------------------------------------------
+
+Meta tags
+
+Open Graph
+
+Twitter Cards
+
+Structured Data
+
+robots.txt
+
+sitemap.xml
+
+Semantic HTML
+
+------------------------------------------------
+PERFORMANCE
+------------------------------------------------
+
+Lazy loading
+
+Image optimization
+
+Code splitting
+
+Fast loading
+
+90+ Lighthouse
+
+------------------------------------------------
+FOLDER STRUCTURE
+------------------------------------------------
+
+Create a clean production-grade architecture.
+
+Separate:
+
+components
+
+pages
+
+hooks
+
+context
+
+utils
+
+assets
+
+data
+
+types
+
+services
+
+animations
+
+------------------------------------------------
+CONTENT
+------------------------------------------------
+
+Generate realistic NGO content.
+
+Do NOT use Lorem Ipsum.
+
+Create believable:
+
+mission
+
+vision
+
+blogs
+
+testimonials
+
+events
+
+stories
+
+FAQs
+
+------------------------------------------------
+IMAGES
+------------------------------------------------
+
+Use high-quality royalty-free placeholders.
+
+Children
+
+Education
+
+Environment
+
+Women
+
+Volunteers
+
+Healthcare
+
+Nature
+
+Communities
+
+------------------------------------------------
+EXTRA FEATURES
+------------------------------------------------
+
+Dark Mode
+
+Scroll Progress Bar
+
+Back To Top
+
+Animated Cursor (desktop)
+
+Loading Screen
+
+Sticky Navbar
+
+Mega Footer
+
+Search
+
+Breadcrumbs
+
+Toast Notifications
+
+Donation Success Modal
+
+Volunteer Success Modal
+
+------------------------------------------------
+QUALITY STANDARD
+------------------------------------------------
+
+Imagine this website is competing for:
+
+Awwwards
+
+CSS Design Awards
+
+FWA
+
+Behance
+
+Dribbble
+
+It should look premium enough to impress NGOs, universities, recruiters, and clients.
+
+------------------------------------------------
+FINAL OUTPUT
+------------------------------------------------
+
+Generate the COMPLETE project.
+
+Create every page.
+
+Create every component.
+
+Generate all code.
+
+Connect routing.
+
+Use reusable components.
+
+Ensure there are no placeholder TODOs.
+
+No unfinished sections.
+
+No dummy layout.
+
+No missing pages.
+
+No broken imports.
+
+No compilation errors.
+
+The website must be fully functional and production-ready.
+
+Work autonomously until the project is completely finished.
