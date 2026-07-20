@@ -1,0 +1,1 @@
+- [Artifact re-registration for GitHub imports](artifact-re-registration.md) — backup src → delete dir → createArtifact → restore src → pnpm install → restart
